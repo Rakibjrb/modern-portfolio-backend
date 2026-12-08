@@ -5,6 +5,7 @@ import { uploadRoutes } from "../modules/shared/routes/upload.routes";
 import { AboutRoutes } from "../modules/about/routes/about.routes";
 import { ContactRoutes } from "../modules/contact/routes/contact.routes";
 import { ExperienceRoutes } from "../modules/experience/routes/experience.routes";
+import { AchievementRoutes } from "../modules/achivements/achivements.routes";
 
 interface IRoute {
   path: string;
@@ -37,6 +38,10 @@ const moduleRoutes: IRoute[] = [
   {
     path: "/experiences",
     router: ExperienceRoutes,
+  },
+  {
+    path: "/achievements",
+    router: AchievementRoutes,
   },
 ];
 
