@@ -15,6 +15,19 @@ const getAllAchievements = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getAchievementBySlug = catchAsync(async (req: Request, res: Response) => {
+  const { slug } = req.params;
+  const result = await AchievementService.getAchievementBySlug(slug as string);
+
+  sendResponse(req, res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: "Achievement retrieved successfully",
+    data: result,
+  });
+});
+
 export const AchievementController = {
   getAllAchievements,
+  getAchievementBySlug,
 };
