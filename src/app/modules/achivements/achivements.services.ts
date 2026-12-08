@@ -46,8 +46,26 @@ const createAchievement = async (
   return result;
 };
 
+const updateAchievement = async (
+  id: string,
+  payload: Partial<IAchivements>,
+): Promise<IAchivements | null> => {
+  const existing = await Achievement.findById(id);
+  if (!existing) {
+    throw new AppError(httpStatus.NOT_FOUND, "Achievement not found!");
+  }
+
+  const updated = await Achievement.findByIdAndUpdate(id, payload, {
+    new: true,
+    runValidators: true,
+  });
+
+  return updated;
+};
+
 export const AchievementService = {
   getAllAchievements,
   getAchievementBySlug,
   createAchievement,
+  updateAchievement,
 };

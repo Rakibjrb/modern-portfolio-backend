@@ -38,8 +38,24 @@ const createAchievement = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const updateAchievement = catchAsync(async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const result = await AchievementService.updateAchievement(
+    id as string,
+    req.body,
+  );
+
+  sendResponse(req, res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: "Achievement updated successfully",
+    data: result,
+  });
+});
+
 export const AchievementController = {
   getAllAchievements,
   getAchievementBySlug,
   createAchievement,
+  updateAchievement,
 };

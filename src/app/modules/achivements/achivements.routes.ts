@@ -16,4 +16,11 @@ router.post(
   AchievementController.createAchievement,
 );
 
+router.put(
+  "/:id",
+  auth("super_admin"),
+  validateRequest(AchievementValidation.updateAchievementReq),
+  AchievementController.updateAchievement,
+);
+
 export const AchievementRoutes = router;
