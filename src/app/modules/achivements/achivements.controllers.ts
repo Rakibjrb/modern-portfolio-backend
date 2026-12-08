@@ -53,9 +53,22 @@ const updateAchievement = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const deleteAchievement = catchAsync(async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const result = await AchievementService.deleteAchievement(id as string);
+
+  sendResponse(req, res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: "Achievement deleted successfully",
+    data: result,
+  });
+});
+
 export const AchievementController = {
   getAllAchievements,
   getAchievementBySlug,
   createAchievement,
   updateAchievement,
+  deleteAchievement,
 };

@@ -1,5 +1,6 @@
 import httpStatus from "http-status";
 import AppError from "../../errors/AppError";
+import { MediaService } from "../shared/services/upload.services";
 import { IAchivements } from "./achivements.interface";
 import { Achievement } from "./achivements.schema";
 
@@ -63,9 +64,38 @@ const updateAchievement = async (
   return updated;
 };
 
+const extractCloudinaryPublicId = (urlOrId: string): string => {
+  if (!urlOrId.includes("/")) return urlOrId;
+  const match = urlOrId.match(/\/upload\/(?:v\d+\/)?(.+?)(?:\.[^.]+)?$/);
+  return match ? match[1] : urlOrId;
+};
+
+const deleteAchievement = async (id: string): Promise<IAchivements | null> => {
+  const existing = await Achievement.findById(id);
+  if (!existing) {
+    throw new AppError(httpStatus.NOT_FOUND, "Achievement not found!");
+  }
+
+  const deleted = await Achievement.findByIdAndDelete(id);
+
+  const mediaUrls = [existing.thumbnail, ...(existing.images || [])].filter(
+    Boolean,
+  );
+  if (mediaUrls.length > 0) {
+    await Promise.allSettled(
+      mediaUrls.map((url) =>
+        MediaService.delete(extractCloudinaryPublicId(url)),
+      ),
+    );
+  }
+
+  return deleted;
+};
+
 export const AchievementService = {
   getAllAchievements,
   getAchievementBySlug,
   createAchievement,
   updateAchievement,
+  deleteAchievement,
 };

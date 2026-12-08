@@ -23,4 +23,10 @@ router.put(
   AchievementController.updateAchievement,
 );
 
+router.delete(
+  "/:id",
+  auth("super_admin"),
+  AchievementController.deleteAchievement,
+);
+
 export const AchievementRoutes = router;
