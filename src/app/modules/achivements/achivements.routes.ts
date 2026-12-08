@@ -1,9 +1,19 @@
 import { Router } from "express";
+import auth from "../../middlewares/auth.middlewares";
+import validateRequest from "../../middlewares/validateRequest";
 import { AchievementController } from "./achivements.controllers";
+import { AchievementValidation } from "./achivements.validations";
 
 const router = Router();
 
 router.get("/", AchievementController.getAllAchievements);
 router.get("/:slug", AchievementController.getAchievementBySlug);
+
+router.post(
+  "/",
+  auth("super_admin"),
+  validateRequest(AchievementValidation.createAchievementReq),
+  AchievementController.createAchievement,
+);
 
 export const AchievementRoutes = router;

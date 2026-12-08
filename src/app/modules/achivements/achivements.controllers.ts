@@ -27,7 +27,19 @@ const getAchievementBySlug = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const createAchievement = catchAsync(async (req: Request, res: Response) => {
+  const result = await AchievementService.createAchievement(req.body);
+
+  sendResponse(req, res, {
+    statusCode: httpStatus.CREATED,
+    success: true,
+    message: "Achievement created successfully",
+    data: result,
+  });
+});
+
 export const AchievementController = {
   getAllAchievements,
   getAchievementBySlug,
+  createAchievement,
 };

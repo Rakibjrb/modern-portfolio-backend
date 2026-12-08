@@ -18,7 +18,36 @@ const getAchievementBySlug = async (slug: string): Promise<IAchivements> => {
   return result;
 };
 
+const generateSlug = (title: string): string => {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/[\s_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+};
+
+const createAchievement = async (
+  payload: Partial<IAchivements>,
+): Promise<IAchivements> => {
+  const slug = payload.slug
+    ? payload.slug.toLowerCase().trim()
+    : generateSlug(payload.title as string);
+
+  const existing = await Achievement.findOne({ slug });
+  if (existing) {
+    throw new AppError(
+      httpStatus.CONFLICT,
+      "Achievement with this slug already exists!",
+    );
+  }
+
+  const result = await Achievement.create({ ...payload, slug });
+  return result;
+};
+
 export const AchievementService = {
   getAllAchievements,
   getAchievementBySlug,
+  createAchievement,
 };
