@@ -3,6 +3,7 @@ import AppError from "../../errors/AppError";
 import { MediaService } from "../shared/services/upload.services";
 import { IAchivements } from "./achivements.interface";
 import { Achievement } from "./achivements.schema";
+import extractImageId from "../../../../src/app/utils/extractImageId";
 
 const getAllAchievements = async (): Promise<IAchivements[]> => {
   const result = await Achievement.find()
@@ -64,12 +65,6 @@ const updateAchievement = async (
   return updated;
 };
 
-const extractCloudinaryPublicId = (urlOrId: string): string => {
-  if (!urlOrId.includes("/")) return urlOrId;
-  const match = urlOrId.match(/\/upload\/(?:v\d+\/)?(.+?)(?:\.[^.]+)?$/);
-  return match ? match[1] : urlOrId;
-};
-
 const deleteAchievement = async (id: string): Promise<IAchivements | null> => {
   const existing = await Achievement.findById(id);
   if (!existing) {
@@ -83,9 +78,7 @@ const deleteAchievement = async (id: string): Promise<IAchivements | null> => {
   );
   if (mediaUrls.length > 0) {
     await Promise.allSettled(
-      mediaUrls.map((url) =>
-        MediaService.delete(extractCloudinaryPublicId(url)),
-      ),
+      mediaUrls.map((url) => MediaService.delete(extractImageId(url))),
     );
   }
 
