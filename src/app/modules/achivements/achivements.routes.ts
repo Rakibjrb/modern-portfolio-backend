@@ -1,9 +1,8 @@
-// ===== Routes =====
-// Public
-// GET    /api/achievements              -> list (title, slug, coverImage)
-// GET    /api/achievements/:slug        -> full detail (images, detailsMarkdown)
+import { Router } from "express";
+import { AchievementController } from "./achivements.controllers";
 
-// Admin (protected)
-// POST   /api/admin/achievements        -> create
-// PUT    /api/admin/achievements/:id    -> update
-// DELETE /api/admin/achievements/:id    -> delete (also calls existing image-delete API for cleanup)
+const router = Router();
+
+router.get("/", AchievementController.getAllAchievements);
+
+export const AchievementRoutes = router;
